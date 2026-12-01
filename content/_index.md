@@ -30,6 +30,11 @@ aliases = ['/about/', '/projects/', '/courses/']
     summary = 'ai writing assistant that pulls published wordpress content via rag and plugs into a wp plugin and chrome extension.'
 
   [[params.projects]]
+    name = 'wemax eyp'
+    stack = 'next.js · typescript · postgresql · supabase · leaflet'
+    summary = 'real estate management app built for a university course — rls-scoped postgres schema, leaflet map search, and a unit-tested turkish capital gains tax & id validation engine.'
+
+  [[params.projects]]
     name = 'klipper'
     stack = 'next.js · tailwind · three.js'
     summary = 'two-sided video editor & creator marketplace frontend with submission flows, dashboards, and three.js visuals.'
