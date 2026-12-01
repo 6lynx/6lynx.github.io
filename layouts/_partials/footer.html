@@ -6,10 +6,6 @@
     <a href="{{ . }}" rel="me">linkedin</a>
     {{- end }}
     <a href="mailto:{{ site.Params.email }}" rel="me">mail</a>
-    <a href="{{ "cv.txt" | relURL }}">txt</a>
-    <a href="{{ "cv.json" | relURL }}">json</a>
     {{- partial "link.html" (dict "href" ("colophon/" | relURL) "text" "colophon") -}}
-    {{- partial "link.html" (dict "href" ("status/" | relURL) "text" "status") -}}
-    <span class="muted">· hugo</span>
   </span>
 </footer>

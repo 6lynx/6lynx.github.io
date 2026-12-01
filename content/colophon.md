@@ -9,4 +9,4 @@ description = 'How 6lynx.github.io is built.'
 - **weight:** per-page inlined css, inline svg icons & favicon, system monospace fonts, zero-js `<link rel="prefetch">`. every page is under 14 kb uncompressed (~4.5 kb gzipped) in 1 http request.
 - **formats:** one source file builds this page, a printable `@media print` resume, a plain-text manpage ([/cv.txt](/cv.txt)), and json resume ([/cv.json](/cv.json)).
 - **privacy:** no analytics, no third-party requests, `referrer: no-referrer`.
-- **verification:** ci builds the site twice to prove bit-for-bit reproducibility, enforces the performance & zero-js contract, and publishes [/status/](/status/) and [/SHA256SUMS](/SHA256SUMS) with github build provenance attestation.
+- **verification:** ci builds the site twice to prove bit-for-bit reproducibility, enforces the performance & zero-js contract, and publishes [/SHA256SUMS](/SHA256SUMS) with github build provenance attestation.
