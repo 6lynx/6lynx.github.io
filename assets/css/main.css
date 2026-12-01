@@ -1,11 +1,11 @@
 :root {
   color-scheme: light dark;
-  --bg-color: light-dark(#bcbcbc, #333333);
-  --fg-color: light-dark(#262626, #bcbcbc);
-  --muted-color: light-dark(#525252, #949494);
-  --rule-color: light-dark(rgba(38, 38, 38, 0.24), rgba(188, 188, 188, 0.22));
-  --selection-bg: light-dark(#262626, #bcbcbc);
-  --selection-fg: light-dark(#bcbcbc, #333333);
+  --bg-color: light-dark(#bcbcbc, #191919);
+  --fg-color: light-dark(#262626, #dcdcdc);
+  --muted-color: light-dark(#525252, #9a9a9a);
+  --rule-color: light-dark(rgba(38, 38, 38, 0.24), rgba(220, 220, 220, 0.22));
+  --selection-bg: light-dark(#262626, #dcdcdc);
+  --selection-fg: light-dark(#bcbcbc, #191919);
   --link-letterboxd: light-dark(#007a12, #4ade80);
   --link-simkl: light-dark(#0369a1, #38bdf8);
   --link-lastfm: light-dark(#b91c1c, #f87171);
