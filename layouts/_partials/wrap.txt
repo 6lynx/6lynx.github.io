@@ -1,0 +1,19 @@
+{{- $text := .text -}}
+{{- $width := .width | default 64 -}}
+{{- $indent := .indent | default "        " -}}
+{{- $line := "" -}}
+{{- $lines := slice -}}
+{{- range split $text " " -}}
+  {{- if eq $line "" -}}
+    {{- $line = . -}}
+  {{- else if le (add (len $line) (add 1 (len .))) $width -}}
+    {{- $line = printf "%s %s" $line . -}}
+  {{- else -}}
+    {{- $lines = $lines | append (printf "%s%s" $indent $line) -}}
+    {{- $line = . -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne $line "" -}}
+  {{- $lines = $lines | append (printf "%s%s" $indent $line) -}}
+{{- end -}}
+{{- return (delimit $lines "\n") -}}

@@ -1,0 +1,48 @@
+6LYNX(1)                    User Commands                    6LYNX(1)
+
+NAME
+    {{ site.Title }} - {{ site.Params.name }}
+
+SYNOPSIS
+{{ partial "wrap.txt" (dict "text" .Params.intro "width" 68 "indent" "    ") }}
+
+EXPERIENCE
+{{- range .Params.experience }}
+    {{ .place }} — {{ .role }} ({{ .period }})
+{{- with .summary }}
+{{ partial "wrap.txt" (dict "text" . "width" 64 "indent" "        ") }}
+{{- end }}
+{{ end }}
+PROJECTS
+{{- range .Params.projects }}
+    {{ .name }} [{{ .stack }}]
+{{- with .summary }}
+{{ partial "wrap.txt" (dict "text" . "width" 64 "indent" "        ") }}
+{{- end }}
+{{ end }}
+EDUCATION
+{{- with .Params.education }}
+    {{ .school }} — {{ .degree }} ({{ .period }})
+{{ partial "wrap.txt" (dict "text" .note "width" 64 "indent" "        ") }}
+{{- end }}
+
+    courses: {{ range $i, $c := .Params.courses }}{{ if $i }}, {{ end }}{{ $c.name }}{{ end }}
+    book:    {{ range $i, $b := .Params.books }}{{ if $i }}, {{ end }}{{ $b.name }}{{ end }}
+
+STACK
+    {{ delimit .Params.stack " · " }}
+    {{ .Params.languages }}
+
+CONTACT
+    github   {{ site.Params.github }}
+{{- with site.Params.linkedin }}
+    linkedin {{ . }}
+{{- end }}
+    mail     {{ site.Params.email }}
+    web      {{ site.BaseURL }}
+
+SEE ALSO
+    hobbies(7)  {{ "hobbies/" | absURL }}
+    notes(7)    {{ "notes/" | absURL }}
+
+6lynx.github.io{{ printf "%24s" (now.Format "2006-01") }}                       6LYNX(1)

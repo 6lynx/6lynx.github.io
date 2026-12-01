@@ -3,6 +3,16 @@ locale = 'en-US'
 title = '6lynx'
 
 disableKinds = ['taxonomy', 'term', 'RSS']
+enableRobotsTXT = true
+
+[outputFormats.CVTXT]
+  mediaType = 'text/plain'
+  baseName = 'cv'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['HTML', 'CVTXT']
 
 [params]
   name = 'fatih enes şenol'

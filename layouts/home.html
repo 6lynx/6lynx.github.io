@@ -4,15 +4,15 @@
     <h1>{{ site.Params.name }}</h1>
     <p class="intro-bio">{{ .Params.intro }}</p>
     <p class="intro-links">
-      <a href="{{ site.Params.github }}">github</a>
+      <a href="{{ site.Params.github }}" rel="me">github</a>
       {{- with site.Params.linkedin }}
       <span class="muted">·</span>
-      <a href="{{ . }}">linkedin</a>
+      <a href="{{ . }}" rel="me">linkedin</a>
       {{- end }}
       <span class="muted">·</span>
-      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
-      <span class="muted">·</span>
-      {{- partial "link.html" (dict "href" ("hobbies/" | relURL) "text" "what i enjoy →") -}}
+      <a href="mailto:{{ site.Params.email }}" rel="me">{{ site.Params.email }}</a>
+      <span class="muted print-hide">·</span>
+      {{- partial "link.html" (dict "href" ("hobbies/" | relURL) "text" "what i enjoy →" "class" "print-hide") -}}
     </p>
   </section>
 
