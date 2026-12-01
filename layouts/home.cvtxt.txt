@@ -45,4 +45,6 @@ SEE ALSO
     hobbies(7)  {{ "hobbies/" | absURL }}
     notes(7)    {{ "notes/" | absURL }}
 
-6lynx.github.io{{ printf "%24s" (now.Format "2006-01") }}                       6LYNX(1)
+{{- $revDate := "2026-12" -}}
+{{- with .GitInfo }}{{- $revDate = .AuthorDate.UTC.Format "2006-01" -}}{{ end -}}
+6lynx.github.io{{ printf "%24s" $revDate }}                       6LYNX(1)

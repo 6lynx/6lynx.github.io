@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{- $s := hugo.Data.status -}}
+<article class="status">
+  {{- if $s }}
+  <section class="cv-section">
+    <h2>build diagnostics</h2>
+    <dl class="kv-grid">
+      <dt>commit</dt><dd><code>{{ $s.commit_short }}</code> <span class="muted">({{ $s.commit_date }})</span></dd>
+      <dt>generator</dt><dd>{{ $s.hugo_version }}</dd>
+      <dt>reproducible build</dt><dd class="pass">{{ $s.checks.reproducible }}</dd>
+      <dt>javascript</dt><dd class="pass">{{ $s.checks.javascript }}</dd>
+      <dt>external runtime deps</dt><dd class="pass">{{ $s.checks.external_deps }}</dd>
+      <dt>csp &amp; referrer</dt><dd class="pass">{{ $s.checks.csp }}</dd>
+      <dt>performance budget</dt><dd class="pass">{{ $s.checks.budget }}</dd>
+      <dt>json resume</dt><dd class="pass">{{ $s.checks.json_resume }}</dd>
+      <dt>internal links</dt><dd class="pass">{{ $s.checks.internal_links }}</dd>
+      <dt>html &amp; a11y</dt><dd class="pass">{{ $s.checks.html_a11y }}</dd>
+      <dt>lynx / no-css</dt><dd class="pass">{{ $s.checks.lynx }}</dd>
+    </dl>
+  </section>
+
+  <section class="cv-section">
+    <h2>page weights</h2>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>route</th>
+          <th class="num">raw</th>
+          <th class="num">gzip</th>
+          <th class="num">limit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $s.pages }}
+        <tr>
+          <td><code>{{ .route }}</code></td>
+          <td class="num">{{ .raw_bytes }} B</td>
+          <td class="num">{{ .gzip_bytes }} B</td>
+          <td class="num pass">PASS</td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cv-section">
+    <h2>cryptographic verification</h2>
+    <p class="status-links">
+      <a href="{{ "SHA256SUMS" | relURL }}">SHA256SUMS</a>
+      <span class="muted">·</span>
+      <a href="{{ "manifest.json" | relURL }}">manifest.json</a>
+    </p>
+    <pre class="verify-cmd"><code>curl -sO https://6lynx.github.io/SHA256SUMS
+gh attestation verify SHA256SUMS --owner 6lynx</code></pre>
+  </section>
+  {{- else }}
+  <section class="cv-section">
+    <h2>build diagnostics</h2>
+    <p class="muted">run <code>python3 scripts/build_and_verify.py</code> to generate build diagnostics.</p>
+  </section>
+  {{- end }}
+</article>
+{{ end }}

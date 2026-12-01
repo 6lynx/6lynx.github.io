@@ -1,6 +1,7 @@
 # Hugo build output & caches
 /public/
 /resources/
+/data/status.json
 .hugo_build.lock
 
 # OS files

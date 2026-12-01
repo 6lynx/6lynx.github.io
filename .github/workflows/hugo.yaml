@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  attestations: write
 
 concurrency:
   group: "pages"
@@ -36,16 +37,18 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Build with Hugo
+      - name: Build, prove reproducibility, and enforce contract
         env:
-          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+          TZ: UTC
           HUGO_ENVIRONMENT: production
         run: |
-          hugo \
-            --gc \
-            --minify \
-            --panicOnWarning \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+          python3 scripts/build_and_verify.py \
+            --base-url "${{ steps.pages.outputs.base_url }}/" \
+            --output ./public
+      - name: Attest SHA256SUMS build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: './public/SHA256SUMS'
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -4,6 +4,7 @@ title = '6lynx'
 
 disableKinds = ['taxonomy', 'term', 'RSS']
 enableRobotsTXT = true
+enableGitInfo = true
 
 [outputFormats.CVTXT]
   mediaType = 'text/plain'

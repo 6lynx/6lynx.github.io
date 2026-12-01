@@ -193,6 +193,7 @@ a.link-light {
 }
 
 .theme-toggle,
+.theme-toggle[hidden],
 .theme-switch {
   display: inline-flex;
   align-items: center;

@@ -5,6 +5,8 @@
   {{- $bundleName = "home" -}}
 {{- else if eq .Layout "hobbies" -}}
   {{- $bundleName = "hobbies" -}}
+{{- else if eq .Layout "status" -}}
+  {{- $bundleName = "status" -}}
 {{- else if eq .Kind "404" -}}
   {{- $bundleName = "404" -}}
 {{- end -}}
