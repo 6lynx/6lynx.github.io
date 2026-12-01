@@ -35,7 +35,7 @@ layout = 'hobbies'
 
   [[params.media]]
     category = 'games'
-    items = ['dishonored', 'deus ex', 'elder scrolls', 'prey (2015)', 'persona 5']
+    items = ['dishonored', 'deus ex', 'elder scrolls', 'prey (2017)', 'persona 5']
 
   [[params.media]]
     category = 'music'

@@ -1,14 +1,23 @@
 {{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" (.Title | default site.Title) site.Title) -}}
 {{- $desc := .Description | default .Params.summary | default site.Params.description -}}
-{{- $css := resources.Get "css/main.css" -}}
+{{- $bundleName := "notes" -}}
+{{- if .IsHome -}}
+  {{- $bundleName = "home" -}}
+{{- else if eq .Layout "hobbies" -}}
+  {{- $bundleName = "hobbies" -}}
+{{- else if eq .Kind "404" -}}
+  {{- $bundleName = "404" -}}
+{{- end -}}
+{{- $css := slice (resources.Get "css/base.css") (resources.Get (printf "css/%s.css" $bundleName)) | resources.Concat (printf "css/%s.css" $bundleName) -}}
 {{- $cssMin := $css | minify -}}
 {{- $cssHash := ($cssMin | fingerprint).Data.Integrity -}}
+{{- $faviconSVG := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>path{fill:#191919}@media(prefers-color-scheme:dark){path{fill:#dcdcdc}}</style><path fill-rule="evenodd" d="M16 1a15 15 0 1 0 0 30 15 15 0 0 0 0-30m0 3.2a11.8 11.8 0 1 1 0 23.6 11.8 11.8 0 0 1 0-23.6m0 2.8a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 5.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7"/></svg>` -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 {{- if hugo.IsProduction }}
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src '{{ $cssHash }}'; img-src 'self' data:; base-uri 'self'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src '{{ $cssHash }}'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
 {{- end }}
 <title>{{ $pageTitle }}</title>
 {{- with $desc }}
@@ -27,8 +36,13 @@
 {{- with $desc }}
 <meta name="twitter:description" content="{{ . }}">
 {{- end }}
-<link rel="icon" href="{{ "favicon.png" | relURL }}" type="image/png">
-<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{{ $faviconSVG | urlquery }}">
+{{- $self := .RelPermalink -}}
+{{- range slice (site.Home.RelPermalink) ("hobbies/" | relURL) ("notes/" | relURL) ("colophon/" | relURL) -}}
+  {{- if ne . $self }}
+<link rel="prefetch" href="{{ . }}" as="document">
+  {{- end -}}
+{{- end }}
 {{- if hugo.IsProduction }}
 <style>{{ $cssMin.Content | safeCSS }}</style>
 {{- else }}

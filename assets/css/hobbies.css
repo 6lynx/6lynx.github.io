@@ -1,0 +1,81 @@
+:root {
+  --link-letterboxd: light-dark(#007a12, #4ade80);
+  --link-simkl: light-dark(#0369a1, #38bdf8);
+  --link-lastfm: light-dark(#b91c1c, #f87171);
+}
+
+.chip-list--italic li {
+  font-style: italic;
+}
+
+.hobbies {
+  width: 100%;
+  line-height: 1.5;
+}
+
+.hobbies .cv-section + .cv-section {
+  margin-top: 1.5rem;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 2.2rem;
+}
+
+.media-group h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.media-note {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--muted-color);
+}
+
+.media-group ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 1.5ch;
+}
+
+.media-group li {
+  text-indent: -1.5ch;
+}
+
+.media-group li::before {
+  content: "- ";
+  color: var(--muted-color);
+}
+
+.hobbies a[href*="letterboxd.com"] {
+  color: var(--link-letterboxd);
+  border-bottom-color: var(--link-letterboxd);
+}
+
+.hobbies a[href*="simkl.com"] {
+  color: var(--link-simkl);
+  border-bottom-color: var(--link-simkl);
+}
+
+.hobbies a[href*="last.fm"] {
+  color: var(--link-lastfm);
+  border-bottom-color: var(--link-lastfm);
+}
+
+.hobbies a[href*="letterboxd.com"]:hover,
+.hobbies a[href*="simkl.com"]:hover,
+.hobbies a[href*="last.fm"]:hover {
+  color: var(--bg-color);
+  background-color: var(--fg-color);
+  border-bottom-color: var(--fg-color);
+}
+
+@media (max-width: 640px) {
+  .media-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
