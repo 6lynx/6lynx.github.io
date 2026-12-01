@@ -4,5 +4,9 @@
 /data/status.json
 .hugo_build.lock
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # OS files
 .DS_Store

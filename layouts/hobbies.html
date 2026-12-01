@@ -4,7 +4,7 @@
     <h2>things i enjoy</h2>
     <ul class="chip-list chip-list--italic">
       {{- range .Params.interests }}
-      <li>{{ . }}</li>
+      <li>{{ . | lower }}</li>
       {{- end }}
     </ul>
   </section>

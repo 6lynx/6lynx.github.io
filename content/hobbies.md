@@ -4,16 +4,16 @@ layout = 'hobbies'
 
 [params]
   interests = [
-    'football',
-    'formula 1',
-    "iem's",
-    'progressive rock',
-    'retro tech',
-    'medieval fantasy',
-    'language learning',
-    'chess',
-    'modding games to death and never playing them',
-    'all sorts of media consumption',
+    'Football',
+    'Formula 1',
+    "IEM's",
+    'Progressive Rock',
+    'Retro Tech',
+    'Medieval Fantasy',
+    'Language Learning',
+    'Chess',
+    'Modding games to death and never playing them',
+    'All sorts of media consumption',
   ]
 
   [[params.media]]

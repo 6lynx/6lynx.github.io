@@ -1,37 +1,37 @@
 6LYNX(1)                    User Commands                    6LYNX(1)
 
 NAME
-    {{ site.Title }} - {{ site.Params.name }}
+    {{ site.Title }} - {{ site.Params.name | lower }}
 
 SYNOPSIS
-{{ partial "wrap.txt" (dict "text" .Params.intro "width" 68 "indent" "    ") }}
+{{ partial "wrap.txt" (dict "text" (.Params.intro | lower) "width" 68 "indent" "    ") }}
 
 EXPERIENCE
 {{- range .Params.experience }}
-    {{ .place }} — {{ .role }} ({{ .period }})
+    {{ .place | lower }} — {{ .role | lower }} ({{ partial "fmt-period.html" (dict "startDate" .startDate "endDate" .endDate) }})
 {{- with .summary }}
-{{ partial "wrap.txt" (dict "text" . "width" 64 "indent" "        ") }}
+{{ partial "wrap.txt" (dict "text" (. | lower) "width" 64 "indent" "        ") }}
 {{- end }}
 {{ end }}
 PROJECTS
 {{- range .Params.projects }}
-    {{ .name }} [{{ .stack }}]
+    {{ .name | lower }} [{{ delimit .keywords " · " | lower }}]{{ with .url }} — {{ . }}{{ end }}
 {{- with .summary }}
-{{ partial "wrap.txt" (dict "text" . "width" 64 "indent" "        ") }}
+{{ partial "wrap.txt" (dict "text" (. | lower) "width" 64 "indent" "        ") }}
 {{- end }}
 {{ end }}
 EDUCATION
 {{- with .Params.education }}
-    {{ .school }} — {{ .degree }} ({{ .period }})
-{{ partial "wrap.txt" (dict "text" .note "width" 64 "indent" "        ") }}
+    {{ .institution | lower }} — {{ .studyType | lower }} {{ .area | lower }} ({{ partial "fmt-period.html" (dict "endDate" .endDate "prefix" "expected ") }})
+{{ partial "wrap.txt" (dict "text" (replace (.note | lower) "\u0307" "") "width" 64 "indent" "        ") }}
 {{- end }}
 
-    courses: {{ range $i, $c := .Params.courses }}{{ if $i }}, {{ end }}{{ $c.name }}{{ end }}
-    book:    {{ range $i, $b := .Params.books }}{{ if $i }}, {{ end }}{{ $b.name }}{{ end }}
+    courses: {{ range $i, $c := .Params.courses }}{{ if $i }}, {{ end }}{{ $c.name | lower }}{{ end }}
+    book:    {{ range $i, $b := .Params.books }}{{ if $i }}, {{ end }}{{ $b.name | lower }}{{ end }}
 
 STACK
-    {{ delimit .Params.stack " · " }}
-    {{ .Params.languages }}
+    {{ delimit .Params.stack " · " | lower }}
+    {{ range $i, $l := .Params.languages }}{{ if $i }} · {{ end }}{{ $l.language | lower }} ({{ $l.fluency | lower }}){{ end }}
 
 CONTACT
     github   {{ site.Params.github }}
@@ -44,7 +44,7 @@ CONTACT
 SEE ALSO
     hobbies(7)  {{ "hobbies/" | absURL }}
     notes(7)    {{ "notes/" | absURL }}
-
 {{- $revDate := "2026-12" -}}
-{{- with .GitInfo }}{{- $revDate = .AuthorDate.UTC.Format "2006-01" -}}{{ end -}}
+{{- with .GitInfo }}{{- $revDate = .AuthorDate.UTC.Format "2006-01" -}}{{ end }}
+
 6lynx.github.io{{ printf "%24s" $revDate }}                       6LYNX(1)

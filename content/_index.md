@@ -3,74 +3,90 @@ title = '6lynx'
 aliases = ['/about/', '/projects/', '/courses/']
 
 [params]
-  intro = 'mis student at gazi university (2027), self-studying cs. mostly writing c#/.net.'
-  stack = ['c#', 'asp.net core 9', 'c', 'javascript', 'sql', 'html/css', 'git', 'linux']
-  languages = 'turkish (native) · english (c1)'
+  intro = 'MIS student at Gazi University (2027), self-studying CS. Mostly writing C#/.NET.'
+  stack = ['C#', 'ASP.NET Core 9', 'C', 'JavaScript', 'SQL', 'HTML/CSS', 'Git', 'Linux']
+
+  [[params.languages]]
+    language = 'Turkish'
+    fluency = 'Native'
+
+  [[params.languages]]
+    language = 'English'
+    fluency = 'C1'
 
   [[params.experience]]
-    place = 'doğuş teknoloji'
-    role = 'software development'
-    period = 'dec 2026 – present'
+    place = 'Doğuş Teknoloji'
+    role = 'Software Development'
+    startDate = '2026-12'
 
   [[params.experience]]
-    place = 'applobby studio'
-    role = 'software dev intern'
-    period = 'jun – aug 2026'
-    summary = 'built rutinpost — an ai content assistant with a node.js/express backend, rag over wordpress posts, and wordpress + chrome extension clients.'
+    place = 'AppLobby Studio'
+    role = 'Software Dev Intern'
+    startDate = '2026-06'
+    endDate = '2026-08'
+    summary = 'Built RutinPost — an AI content assistant with a Node.js/Express backend, RAG over WordPress posts, and WordPress + Chrome Extension clients.'
 
   [[params.experience]]
-    place = 'gazi central library'
-    role = 'it intern'
-    period = 'nov 2024 – jun 2025'
-    summary = 'handled internal system maintenance, network troubleshooting, and visual assets for the library.'
+    place = 'Gazi Central Library'
+    role = 'IT Intern'
+    startDate = '2024-11'
+    endDate = '2025-06'
+    summary = 'Handled internal system maintenance, network troubleshooting, and visual assets for the library.'
 
   [[params.projects]]
-    name = 'rutinpost'
-    stack = 'node.js · express · rag · wordpress · chrome ext'
-    summary = 'ai writing assistant that pulls published wordpress content via rag and plugs into a wp plugin and chrome extension.'
+    name = 'RutinPost'
+    keywords = ['Node.js', 'Express', 'RAG', 'WordPress', 'Chrome Ext']
+    summary = 'AI writing assistant that pulls published WordPress content via RAG and plugs into a WP plugin and Chrome Extension.'
 
   [[params.projects]]
-    name = 'wemax eyp'
-    stack = 'next.js · typescript · postgresql · supabase · leaflet'
-    summary = 'real estate management app built for a university course — rls-scoped postgres schema, leaflet map search, and a unit-tested turkish capital gains tax & id validation engine.'
+    name = 'Wemax EYP'
+    keywords = ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Leaflet']
+    summary = 'Real estate management app built for a university course — RLS-scoped PostgreSQL schema, Leaflet map search, and a unit-tested Turkish capital gains tax & ID validation engine.'
 
   [[params.projects]]
-    name = 'klipper'
-    stack = 'next.js · tailwind · three.js'
-    summary = 'two-sided video editor & creator marketplace frontend with submission flows, dashboards, and three.js visuals.'
+    name = 'Klipper'
+    keywords = ['Next.js', 'Tailwind', 'Three.js']
+    summary = 'Two-sided video editor & creator marketplace frontend with submission flows, dashboards, and Three.js visuals.'
 
   [[params.projects]]
-    name = 'iot generative art'
-    stack = 'esp32 · websockets · three.js'
-    summary = 'streams 3-axis esp32 sensor data over websockets into reactive three.js 3d graphics with manual overrides.'
+    name = 'IoT Generative Art'
+    keywords = ['ESP32', 'WebSockets', 'Three.js']
+    summary = 'Streams 3-axis ESP32 sensor data over WebSockets into reactive Three.js 3D graphics with manual overrides.'
 
   [params.education]
-    school = 'gazi university'
-    degree = 'b.sc. management information systems'
-    period = 'expected jun 2027'
-    note = 'gpa 3.75 · transferred from izmir bakırçay university (top of class, 4.00) · board member at blockchain & mis clubs'
+    institution = 'Gazi University'
+    studyType = 'B.Sc.'
+    area = 'Management Information Systems'
+    endDate = '2027-06'
+    score = '3.75'
+    note = 'GPA 3.75 · transferred from İzmir Bakırçay University (top of class, 4.00) · board member at Blockchain & MIS clubs'
 
   [[params.courses]]
-    name = 'cs50x'
+    name = 'CS50x'
+    institution = 'Harvard'
     url = 'https://cs50.harvard.edu/x/'
 
   [[params.courses]]
-    name = 'cs50p'
+    name = 'CS50p'
+    institution = 'Harvard'
     url = 'https://cs50.harvard.edu/python/2022/'
 
   [[params.courses]]
-    name = 'mit 6.0001x'
+    name = 'MIT 6.0001x'
+    institution = 'MIT'
     url = 'https://learning.edx.org/course/course-v1:MITx+6.00.1x+2T2018/home'
 
   [[params.courses]]
-    name = 'py4e'
+    name = 'PY4E'
+    institution = 'University of Michigan'
     url = 'https://www.py4e.com/'
 
   [[params.courses]]
-    name = 'ubc spd'
+    name = 'UBC SPD'
+    institution = 'UBC'
     url = 'https://learning.edx.org/course/course-v1:UBCx+SPD1x+2T2015/home'
 
   [[params.books]]
-    name = 'c programming: a modern approach'
+    name = 'C Programming: A Modern Approach'
     url = 'https://www.amazon.com/C-Programming-Modern-Approach-2nd/dp/0393979504'
 +++

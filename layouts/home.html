@@ -1,8 +1,8 @@
 {{ define "main" }}
 <div class="cv">
   <section class="intro">
-    <h1>{{ site.Params.name }}</h1>
-    <p class="intro-bio">{{ .Params.intro }}</p>
+    <h1>{{ site.Params.name | lower }}</h1>
+    <p class="intro-bio">{{ .Params.intro | lower }}</p>
     <p class="intro-links">
       <a href="{{ site.Params.github }}" rel="me">github</a>
       {{- with site.Params.linkedin }}
@@ -21,11 +21,11 @@
     {{- range .Params.experience }}
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">{{ .place }} <span class="muted">· {{ .role }}</span></span>
-        <span class="entry-meta">{{ .period }}</span>
+        <span class="entry-title">{{ .place | lower }} <span class="muted">· {{ .role | lower }}</span></span>
+        <span class="entry-meta">{{ partial "fmt-period.html" (dict "startDate" .startDate "endDate" .endDate) }}</span>
       </div>
       {{- with .summary }}
-      <p class="entry-desc">{{ . }}</p>
+      <p class="entry-desc">{{ . | lower }}</p>
       {{- end }}
     </div>
     {{- end }}
@@ -36,11 +36,13 @@
     {{- range .Params.projects }}
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">{{ .name }}</span>
-        <span class="entry-meta">{{ .stack }}</span>
+        <span class="entry-title">
+          {{- if .url }}<a href="{{ .url }}">{{ .name | lower }}</a>{{ else }}{{ .name | lower }}{{ end -}}
+        </span>
+        <span class="entry-meta">{{ delimit .keywords " · " | lower }}</span>
       </div>
       {{- with .summary }}
-      <p class="entry-desc">{{ . }}</p>
+      <p class="entry-desc">{{ . | lower }}</p>
       {{- end }}
     </div>
     {{- end }}
@@ -51,24 +53,24 @@
     {{- with .Params.education }}
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">{{ .school }} <span class="muted">· {{ .degree }}</span></span>
-        <span class="entry-meta">{{ .period }}</span>
+        <span class="entry-title">{{ .institution | lower }} <span class="muted">· {{ .studyType | lower }} {{ .area | lower }}</span></span>
+        <span class="entry-meta">{{ partial "fmt-period.html" (dict "endDate" .endDate "prefix" "expected ") }}</span>
       </div>
-      <p class="entry-desc muted">{{ .note }}</p>
+      <p class="entry-desc muted">{{ replace (.note | lower) "\u0307" "" }}</p>
     </div>
     {{- end }}
     <p class="inline-row">
       <span class="row-label">courses:</span>
       {{- range $i, $c := .Params.courses -}}
         {{- if $i }} <span class="muted">·</span> {{ end -}}
-        <a href="{{ $c.url }}">{{ $c.name }}</a>
+        <a href="{{ $c.url }}">{{ $c.name | lower }}</a>
       {{- end }}
     </p>
     <p class="inline-row">
       <span class="row-label">book:</span>
       {{- range $i, $b := .Params.books -}}
         {{- if $i }} <span class="muted">·</span> {{ end -}}
-        <a href="{{ $b.url }}">{{ $b.name }}</a>
+        <a href="{{ $b.url }}">{{ $b.name | lower }}</a>
       {{- end }}
     </p>
   </section>
@@ -77,10 +79,15 @@
     <h2>stack</h2>
     <ul class="chip-list">
       {{- range .Params.stack }}
-      <li>{{ . }}</li>
+      <li>{{ . | lower }}</li>
       {{- end }}
     </ul>
-    <p class="entry-desc muted">{{ .Params.languages }}</p>
+    <p class="entry-desc muted">
+      {{- range $i, $l := .Params.languages -}}
+        {{- if $i }} · {{ end -}}
+        {{ $l.language | lower }} ({{ $l.fluency | lower }})
+      {{- end -}}
+    </p>
   </section>
 
   {{- $notes := where site.RegularPages "Section" "notes" }}

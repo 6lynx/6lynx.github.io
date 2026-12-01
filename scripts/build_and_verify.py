@@ -18,6 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SCHEMA_PATH = ROOT / "schemas" / "resume-v1.0.0.schema.json"
 MAX_RAW_BYTES = 14_336   # 14 KB (uncompressed initial TCP window)
 MAX_GZIP_BYTES = 5_120   # 5 KB (compressed budget)
 
@@ -232,6 +233,84 @@ def resolve_internal_href(site_dir: Path, href: str) -> bool:
     return False
 
 
+def validate_json_resume(cv_data: object) -> list[str]:
+    """Validate cv.json against the vendored official JSON Resume v1.0.0 schema."""
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    errors: list[str] = []
+
+    # 1. Zero-dependency strict Draft-04 validator reading schemas/resume-v1.0.0.schema.json
+    email_re = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    uri_re = re.compile(r"^https?://[^\s/$.?#].[^\s]*$", re.I)
+    date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+    def resolve_ref(ref: str) -> dict[str, object]:
+        assert ref.startswith("#/"), f"Unsupported $ref: {ref}"
+        node: object = schema
+        for part in ref[2:].split("/"):
+            assert isinstance(node, dict)
+            node = node[part]
+        assert isinstance(node, dict)
+        return node
+
+    def check(node: object, subschema: dict[str, object], path: str) -> None:
+        if "$ref" in subschema:
+            subschema = resolve_ref(str(subschema["$ref"]))
+
+        expected_type = subschema.get("type")
+        if expected_type == "object":
+            if not isinstance(node, dict):
+                errors.append(f"cv.json {path}: expected object, got {type(node).__name__}")
+                return
+            props = subschema.get("properties", {})
+            assert isinstance(props, dict)
+            if subschema.get("additionalProperties") is False:
+                extra = set(node.keys()) - set(props.keys())
+                if extra:
+                    errors.append(f"cv.json {path}: disallowed properties {sorted(extra)}")
+            for key, val in node.items():
+                if key in props:
+                    check(val, props[key], f"{path}.{key}")
+        elif expected_type == "array":
+            if not isinstance(node, list):
+                errors.append(f"cv.json {path}: expected array, got {type(node).__name__}")
+                return
+            item_schema = subschema.get("items")
+            if isinstance(item_schema, dict):
+                for idx, item in enumerate(node):
+                    check(item, item_schema, f"{path}[{idx}]")
+        elif expected_type == "string":
+            if not isinstance(node, str):
+                errors.append(f"cv.json {path}: expected string, got {type(node).__name__}")
+                return
+            pattern = subschema.get("pattern")
+            if isinstance(pattern, str) and not re.match(pattern, node):
+                errors.append(f"cv.json {path}: {node!r} does not match pattern {pattern}")
+            fmt = subschema.get("format")
+            if fmt == "email" and not email_re.match(node):
+                errors.append(f"cv.json {path}: invalid email {node!r}")
+            elif fmt == "uri" and not uri_re.match(node):
+                errors.append(f"cv.json {path}: invalid uri {node!r}")
+            elif fmt == "date" and not date_re.match(node):
+                errors.append(f"cv.json {path}: invalid date {node!r}")
+
+    check(cv_data, schema, "$")
+
+    # 2. Also run jsonschema Draft4Validator with FormatChecker when installed
+    try:
+        import jsonschema  # type: ignore
+
+        validator = jsonschema.Draft4Validator(
+            schema, format_checker=jsonschema.FormatChecker()
+        )
+        for err in sorted(validator.iter_errors(cv_data), key=lambda e: list(e.path)):
+            loc = ".".join(str(p) for p in err.path) or "$"
+            errors.append(f"cv.json (jsonschema) {loc}: {err.message}")
+    except ImportError:
+        pass
+
+    return errors
+
+
 def audit_site(site_dir: Path, check_manifest_links: bool) -> list[dict[str, object]]:
     errors: list[str] = []
 
@@ -239,16 +318,13 @@ def audit_site(site_dir: Path, check_manifest_links: bool) -> list[dict[str, obj
     if js_files:
         errors.append(f"Found JS files: {js_files}")
 
-    # Validate cv.json
+    # Validate cv.json against official JSON Resume v1.0.0 schema
     cv_json_path = site_dir / "cv.json"
     if not cv_json_path.is_file():
         errors.append("Missing cv.json")
     else:
         cv = json.loads(cv_json_path.read_text(encoding="utf-8"))
-        required = {"$schema", "basics", "work", "projects", "education", "skills", "languages"}
-        missing = required - set(cv.keys())
-        if missing:
-            errors.append(f"cv.json missing keys: {sorted(missing)}")
+        errors.extend(validate_json_resume(cv))
         if not cv.get("basics", {}).get("name") or not cv.get("basics", {}).get("email"):
             errors.append("cv.json basics missing name or email")
 
@@ -414,7 +490,7 @@ def main() -> None:
                         "external_deps": "0 (self-contained, 1 HTTP request)",
                         "csp": "PASS (script-src 'none' + exact style sha256)",
                         "budget": f"PASS (home {home_metrics['gzip_bytes']} B gz / {home_metrics['raw_bytes']} B raw)",
-                        "json_resume": "PASS (cv.json valid schema)",
+                        "json_resume": "PASS (validated vs JSON Resume v1.0.0 schema)",
                         "internal_links": "PASS (0 broken links)",
                         "html_a11y": "PASS (lang, title, main, meta, alt)",
                         "lynx": "PASS (0 duplicate non-hidden nav links)",

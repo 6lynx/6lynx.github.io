@@ -22,7 +22,8 @@ enableGitInfo = true
   home = ['HTML', 'CVTXT', 'CVJSON']
 
 [params]
-  name = 'fatih enes şenol'
+  name = 'Fatih Enes Şenol'
+  label = 'Software Developer'
   description = 'Fatih Enes Şenol (6lynx) — MIS student, software developer.'
   privacyMessage = 'privacy: you were never here'
   github = 'https://github.com/6lynx'

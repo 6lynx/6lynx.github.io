@@ -5,41 +5,64 @@
 
 {{- $work := slice -}}
 {{- range .Params.experience -}}
-  {{- $item := dict "name" .place "position" .role "summary" (.summary | default "") "startDate" .period -}}
+  {{- $item := dict "name" .place "position" .role "startDate" .startDate -}}
+  {{- with .endDate -}}
+    {{- $item = merge $item (dict "endDate" .) -}}
+  {{- end -}}
+  {{- with .summary -}}
+    {{- $item = merge $item (dict "summary" .) -}}
+  {{- end -}}
   {{- $work = $work | append $item -}}
 {{- end -}}
 
 {{- $projects := slice -}}
 {{- range .Params.projects -}}
-  {{- $kw := slice -}}
-  {{- range split .stack "·" -}}
-    {{- $kw = $kw | append (strings.TrimSpace .) -}}
+  {{- $item := dict "name" .name "description" .summary "keywords" .keywords -}}
+  {{- with .url -}}
+    {{- $item = merge $item (dict "url" .) -}}
   {{- end -}}
-  {{- $projects = $projects | append (dict "name" .name "description" .summary "keywords" $kw) -}}
+  {{- $projects = $projects | append $item -}}
+{{- end -}}
+
+{{- $courseNames := slice -}}
+{{- range .Params.courses -}}
+  {{- if and .institution (not (strings.HasPrefix .name .institution)) -}}
+    {{- $courseNames = $courseNames | append (printf "%s (%s)" .name .institution) -}}
+  {{- else -}}
+    {{- $courseNames = $courseNames | append .name -}}
+  {{- end -}}
 {{- end -}}
 
 {{- $education := slice -}}
 {{- with .Params.education -}}
-  {{- $education = $education | append (dict "institution" .school "studyType" .degree "endDate" .period "score" "3.75" "courses" (slice .note)) -}}
-{{- end -}}
-
-{{- $certificates := slice -}}
-{{- range .Params.courses -}}
-  {{- $certificates = $certificates | append (dict "name" .name "url" .url) -}}
+  {{- $edu := dict
+    "institution" .institution
+    "studyType" .studyType
+    "area" .area
+    "endDate" .endDate
+    "score" .score
+    "courses" $courseNames
+  -}}
+  {{- $education = $education | append $edu -}}
 {{- end -}}
 
 {{- $interests := slice -}}
 {{- with site.GetPage "/hobbies" -}}
   {{- with .Params.interests -}}
-    {{- $interests = $interests | append (dict "name" "things i enjoy" "keywords" .) -}}
+    {{- $interests = $interests | append (dict "name" "Interests" "keywords" .) -}}
   {{- end -}}
+{{- end -}}
+
+{{- $lastMod := "2026-12-01T00:00:00" -}}
+{{- with .GitInfo -}}
+  {{- $lastMod = .AuthorDate.UTC.Format "2006-01-02T15:04:05" -}}
 {{- end -}}
 
 {{- $resume := dict
   "$schema" "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json"
   "basics" (dict
     "name" site.Params.name
-    "label" "Software Developer"
+    "label" (site.Params.label | default "Software Developer")
     "email" site.Params.email
     "url" site.BaseURL
     "summary" .Params.intro
@@ -48,12 +71,13 @@
   "work" $work
   "projects" $projects
   "education" $education
-  "certificates" $certificates
-  "skills" (slice (dict "name" "stack" "keywords" .Params.stack))
-  "languages" (slice
-    (dict "language" "Turkish" "fluency" "Native")
-    (dict "language" "English" "fluency" "C1")
-  )
+  "skills" (slice (dict "name" "Technical" "keywords" .Params.stack))
+  "languages" .Params.languages
   "interests" $interests
+  "meta" (dict
+    "canonical" ("cv.json" | absURL)
+    "version" "v1.0.0"
+    "lastModified" $lastMod
+  )
 -}}
 {{- $resume | jsonify (dict "indent" "  ") -}}

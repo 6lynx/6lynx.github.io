@@ -1,0 +1,29 @@
+{{- $months := dict "01" "jan" "02" "feb" "03" "mar" "04" "apr" "05" "may" "06" "jun" "07" "jul" "08" "aug" "09" "sep" "10" "oct" "11" "nov" "12" "dec" -}}
+{{- $start := .startDate | default "" -}}
+{{- $end := .endDate | default "" -}}
+{{- $prefix := .prefix | default "" -}}
+{{- $out := "" -}}
+{{- if and $start $end -}}
+  {{- $sp := split $start "-" -}}
+  {{- $ep := split $end "-" -}}
+  {{- $sy := index $sp 0 -}}
+  {{- $sm := index $months (index $sp 1) -}}
+  {{- $ey := index $ep 0 -}}
+  {{- $em := index $months (index $ep 1) -}}
+  {{- if eq $sy $ey -}}
+    {{- $out = printf "%s – %s %s" $sm $em $ey -}}
+  {{- else -}}
+    {{- $out = printf "%s %s – %s %s" $sm $sy $em $ey -}}
+  {{- end -}}
+{{- else if $start -}}
+  {{- $sp := split $start "-" -}}
+  {{- $sy := index $sp 0 -}}
+  {{- $sm := index $months (index $sp 1) -}}
+  {{- $out = printf "%s %s – present" $sm $sy -}}
+{{- else if $end -}}
+  {{- $ep := split $end "-" -}}
+  {{- $ey := index $ep 0 -}}
+  {{- $em := index $months (index $ep 1) -}}
+  {{- $out = printf "%s%s %s" $prefix $em $ey -}}
+{{- end -}}
+{{- return $out -}}
