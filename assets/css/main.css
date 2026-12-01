@@ -214,7 +214,8 @@ a.link-light {
 
 .theme-switch:hover {
   background: none;
-  opacity: 0.75;
+  color: var(--fg-color);
+  opacity: 0.7;
 }
 
 .theme-switch:focus-visible {
@@ -224,8 +225,8 @@ a.link-light {
 
 .theme-icon {
   display: block;
-  width: 22px;
-  height: auto;
+  width: 18px;
+  height: 18px;
 }
 
 .theme-switch--to-light {
@@ -468,6 +469,28 @@ a.link-light {
   margin-top: 1rem;
 }
 
+.prose > ul:first-child {
+  margin-top: 0;
+}
+
+.prose ul {
+  list-style: none;
+  padding-left: 1.5ch;
+}
+
+.prose ul li {
+  text-indent: -1.5ch;
+}
+
+.prose ul li::before {
+  content: "- ";
+  color: var(--muted-color);
+}
+
+.prose li + li {
+  margin-top: 0.55rem;
+}
+
 .prose h2,
 .prose h3 {
   margin: 1.5rem 0 0.5rem;
@@ -501,6 +524,82 @@ a.link-light {
 
 .note-back {
   margin-top: 2rem;
+}
+
+/* Pure-CSS Tufte sidenotes for /notes/ */
+.note {
+  counter-reset: sidenote;
+}
+
+.sidenote-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidenote-ref {
+  counter-increment: sidenote;
+  cursor: pointer;
+  color: var(--muted-color);
+  font-size: 0.78em;
+  vertical-align: super;
+  line-height: 0;
+  padding: 0 0.15em;
+}
+
+.sidenote-ref::after {
+  content: "[" counter(sidenote) "]";
+}
+
+.sidenote-ref:hover {
+  background-color: var(--fg-color);
+  color: var(--bg-color);
+}
+
+.sidenote {
+  display: none;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted-color);
+}
+
+.sidenote::before {
+  content: "[" counter(sidenote) "] ";
+  color: var(--fg-color);
+}
+
+.sidenote-toggle:checked ~ .sidenote {
+  display: block;
+  margin: 0.6rem 0;
+  padding: 0.45rem 0.75rem;
+  border-left: 2px solid var(--rule-color);
+}
+
+@media (min-width: 1120px) {
+  .prose {
+    position: relative;
+  }
+
+  .sidenote-ref {
+    cursor: default;
+  }
+
+  .sidenote {
+    display: block;
+    float: right;
+    clear: right;
+    width: 24ch;
+    margin-right: -28ch;
+    margin-bottom: 0.85rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .sidenote-toggle:checked ~ .sidenote {
+    margin: 0 -28ch 0.85rem 0;
+    padding: 0;
+    border: 0;
+  }
 }
 
 /* 404 */

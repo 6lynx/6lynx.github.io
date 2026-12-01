@@ -1,0 +1,59 @@
+{{- $profiles := slice (dict "network" "GitHub" "username" site.Title "url" site.Params.github) -}}
+{{- with site.Params.linkedin -}}
+  {{- $profiles = $profiles | append (dict "network" "LinkedIn" "url" .) -}}
+{{- end -}}
+
+{{- $work := slice -}}
+{{- range .Params.experience -}}
+  {{- $item := dict "name" .place "position" .role "summary" (.summary | default "") "startDate" .period -}}
+  {{- $work = $work | append $item -}}
+{{- end -}}
+
+{{- $projects := slice -}}
+{{- range .Params.projects -}}
+  {{- $kw := slice -}}
+  {{- range split .stack "·" -}}
+    {{- $kw = $kw | append (strings.TrimSpace .) -}}
+  {{- end -}}
+  {{- $projects = $projects | append (dict "name" .name "description" .summary "keywords" $kw) -}}
+{{- end -}}
+
+{{- $education := slice -}}
+{{- with .Params.education -}}
+  {{- $education = $education | append (dict "institution" .school "studyType" .degree "endDate" .period "score" "3.75" "courses" (slice .note)) -}}
+{{- end -}}
+
+{{- $certificates := slice -}}
+{{- range .Params.courses -}}
+  {{- $certificates = $certificates | append (dict "name" .name "url" .url) -}}
+{{- end -}}
+
+{{- $interests := slice -}}
+{{- with site.GetPage "/hobbies" -}}
+  {{- with .Params.interests -}}
+    {{- $interests = $interests | append (dict "name" "things i enjoy" "keywords" .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $resume := dict
+  "$schema" "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json"
+  "basics" (dict
+    "name" site.Params.name
+    "label" "Software Developer"
+    "email" site.Params.email
+    "url" site.BaseURL
+    "summary" .Params.intro
+    "profiles" $profiles
+  )
+  "work" $work
+  "projects" $projects
+  "education" $education
+  "certificates" $certificates
+  "skills" (slice (dict "name" "stack" "keywords" .Params.stack))
+  "languages" (slice
+    (dict "language" "Turkish" "fluency" "Native")
+    (dict "language" "English" "fluency" "C1")
+  )
+  "interests" $interests
+-}}
+{{- $resume | jsonify (dict "indent" "  ") -}}

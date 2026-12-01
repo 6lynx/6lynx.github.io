@@ -11,8 +11,14 @@ enableRobotsTXT = true
   isPlainText = true
   notAlternative = true
 
+[outputFormats.CVJSON]
+  mediaType = 'application/json'
+  baseName = 'cv'
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ['HTML', 'CVTXT']
+  home = ['HTML', 'CVTXT', 'CVJSON']
 
 [params]
   name = 'fatih enes şenol'

@@ -1,0 +1,2 @@
+{{- $id := printf "sn-%d" .Ordinal -}}
+<span class="sidenote-wrap"><input type="checkbox" id="{{ $id }}" class="sidenote-toggle"><label for="{{ $id }}" class="sidenote-ref" aria-label="Toggle sidenote"></label><span class="sidenote">{{ .Inner | markdownify }}</span></span>

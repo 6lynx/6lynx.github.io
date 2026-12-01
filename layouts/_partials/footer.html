@@ -7,6 +7,8 @@
     {{- end }}
     <a href="mailto:{{ site.Params.email }}" rel="me">mail</a>
     <a href="{{ "cv.txt" | relURL }}">txt</a>
+    <a href="{{ "cv.json" | relURL }}">json</a>
+    {{- partial "link.html" (dict "href" ("colophon/" | relURL) "text" "colophon") -}}
     <span class="muted">· hugo</span>
   </span>
 </footer>

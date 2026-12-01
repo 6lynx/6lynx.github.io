@@ -1,8 +1,15 @@
 {{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" (.Title | default site.Title) site.Title) -}}
 {{- $desc := .Description | default .Params.summary | default site.Params.description -}}
+{{- $css := resources.Get "css/main.css" -}}
+{{- $cssMin := $css | minify -}}
+{{- $cssHash := ($cssMin | fingerprint).Data.Integrity -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+{{- if hugo.IsProduction }}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src '{{ $cssHash }}'; img-src 'self' data:; base-uri 'self'; form-action 'none';">
+{{- end }}
 <title>{{ $pageTitle }}</title>
 {{- with $desc }}
 <meta name="description" content="{{ . }}">
@@ -22,12 +29,8 @@
 {{- end }}
 <link rel="icon" href="{{ "favicon.png" | relURL }}" type="image/png">
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
-{{- with resources.Get "css/main.css" }}
-  {{- $css := . }}
-  {{- if hugo.IsProduction }}
-    {{- $css = $css | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
-  {{- else }}
-    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-  {{- end }}
+{{- if hugo.IsProduction }}
+<style>{{ $cssMin.Content | safeCSS }}</style>
+{{- else }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- end }}
