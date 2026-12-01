@@ -1,9 +1,31 @@
-baseURL = "https://6lynx.github.io/"
-languageCode = 'en-us'
+baseURL = 'https://6lynx.github.io/'
+locale = 'en-US'
 title = '6lynx'
-theme = 'mytheme'
 
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[params]
+  name = 'fatih enes şenol'
+  description = 'Fatih Enes Şenol (6lynx) — MIS student, software developer.'
+  privacyMessage = 'privacy: you were never here'
+  github = 'https://github.com/6lynx'
+  linkedin = ''
+  email = 'senolenes@icloud.com'
+
+[[menus.main]]
+  identifier = 'cv'
+  name = 'cv'
+  pageRef = '/'
+  weight = 10
+
+[[menus.main]]
+  identifier = 'notes'
+  name = 'notes'
+  pageRef = '/notes'
+  weight = 20
+
+[[menus.main]]
+  identifier = 'hobbies'
+  name = 'what i enjoy'
+  pageRef = '/hobbies'
+  weight = 30

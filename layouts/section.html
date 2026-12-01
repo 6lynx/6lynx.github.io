@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="cv-section">
+  <h2>{{ .Title }}</h2>
+  {{- with .RegularPages.ByDate.Reverse }}
+  <ul class="note-list">
+    {{- range . }}
+    <li class="note-item">
+      {{- partial "link.html" (dict "href" .RelPermalink "text" .Title) -}}
+      {{- if not .Date.IsZero }}
+      <time class="entry-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="muted">nothing here yet.</p>
+  {{- end }}
+</section>
+{{ end }}

@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="hobbies">
+  <section class="cv-section">
+    <h2>things i enjoy</h2>
+    <ul class="chip-list chip-list--italic">
+      {{- range .Params.interests }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="cv-section">
+    <h2>favourite media</h2>
+    <div class="media-grid">
+      {{- range .Params.media }}
+      <div class="media-group">
+        <h3>
+          {{ .category }}
+          {{- if and .linkLabel .linkURL }}
+            <span class="muted">·</span> <a href="{{ .linkURL }}">{{ .linkLabel }}</a>
+          {{- end }}
+          {{- with .note }} <span class="media-note">({{ . }})</span>{{- end }}
+        </h3>
+        {{- with .items }}
+        <ul>
+          {{- range . }}
+          <li><em>{{ . }}</em></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </section>
+</article>
+{{ end }}

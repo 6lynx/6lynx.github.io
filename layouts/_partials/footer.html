@@ -1,0 +1,11 @@
+<footer class="footer">
+  <span class="footer-note">{{ site.Params.privacyMessage }}</span>
+  <span class="footer-links">
+    <a href="{{ site.Params.github }}">github</a>
+    {{- with site.Params.linkedin }}
+    <a href="{{ . }}">linkedin</a>
+    {{- end }}
+    <a href="mailto:{{ site.Params.email }}">mail</a>
+    <span class="muted">· hugo</span>
+  </span>
+</footer>

@@ -1,0 +1,14 @@
+{{- $moon := resources.Get "images/moon.png" -}}
+{{- $sun := resources.Get "images/sun.png" -}}
+{{- if and $moon $sun -}}
+  {{- $moonOpt := ($moon.Resize "48x webp q85") | fingerprint -}}
+  {{- $sunOpt := ($sun.Resize "48x webp q85") | fingerprint -}}
+  <span class="theme-toggle">
+    <a href="#dark" class="theme-switch theme-switch--to-dark" aria-label="Switch to dark mode">
+      <img src="{{ $moonOpt.RelPermalink }}" class="theme-icon" alt="" width="22" height="23" decoding="async">
+    </a>
+    <a href="#light" class="theme-switch theme-switch--to-light" aria-label="Switch to light mode">
+      <img src="{{ $sunOpt.RelPermalink }}" class="theme-icon" alt="" width="22" height="22" decoding="async">
+    </a>
+  </span>
+{{- end -}}

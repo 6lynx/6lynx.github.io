@@ -1,0 +1,14 @@
+<header class="topbar">
+  {{- partial "link.html" (dict "href" site.Home.RelPermalink "text" site.Title "class" "brand blinking-cursor") -}}
+  <div class="topbar-right">
+    <nav class="nav" aria-label="Main navigation">
+      {{- range site.Menus.main }}
+        {{- $active := or (and $.IsHome (eq .Identifier "cv")) ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+        {{- $class := cond $active "is-active" "" }}
+        {{- $ariaCurrent := cond $active "page" "" }}
+        {{- partial "link.html" (dict "href" .URL "text" .Name "class" $class "ariaCurrent" $ariaCurrent) -}}
+      {{- end }}
+    </nav>
+    {{- partial "theme-toggle.html" . -}}
+  </div>
+</header>

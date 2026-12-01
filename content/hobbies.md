@@ -1,38 +1,45 @@
-<div style="line-height: 1.2; margin-bottom: 0;">
-  
-## things i enjoy
-- *football*
-- *formula 1*
-- *iem's*
-- *progressive rock*
-- *modding games to death and never playing them*
-- *chess*
-- *all sorts of media consumption*
++++
+title = 'what i enjoy'
+layout = 'hobbies'
 
-## favourite media i consumed:
-**books:**
-- *a clockwork orange*
-- *the old man and the sea*
+[params]
+  interests = [
+    'football',
+    'formula 1',
+    "iem's",
+    'progressive rock',
+    'retro tech',
+    'medieval fantasy',
+    'language learning',
+    'chess',
+    'modding games to death and never playing them',
+    'all sorts of media consumption',
+  ]
 
-**movies:** <a href="https://letterboxd.com/redlynx/" style="color: #009B16 ; font-weight: bold;">letterboxd</a>
-- *kill bill part 1*
-- *midnight in paris*
-- *lost in translation*
+  [[params.media]]
+    category = 'books'
+    items = ['a clockwork orange', 'the old man and the sea', 'the tartar steppe']
 
-**tv shows:** <a href="https://app.tvtime.com/user/55866556" style="color: #FFD700     ; font-weight: bold;">tvtime</a>
-- *succession*
-- *the newsroom*
-- *arrested development*
-- *barry*
+  [[params.media]]
+    category = 'movies'
+    linkLabel = 'letterboxd'
+    linkURL = 'https://letterboxd.com/enesthetize/'
+    items = ['kill bill part 1', 'midnight in paris', 'lost in translation', 'cold war', 'past lives', 'collateral']
 
-**games:**
-- *dishonored*
-- *deus ex*
-- *elder scrolls*
-- *the witcher*
-- *prey (2015)*
+  [[params.media]]
+    category = 'tv shows'
+    linkLabel = 'simkl'
+    linkURL = 'https://simkl.com/8624787/dashboard/'
+    note = 'rip tvtime'
+    items = ['succession', 'the newsroom', 'arrested development', 'barry']
 
-**music:** <a href="https://www.last.fm/user/zredlynx" style="color: red; font-weight: bold;">last.fm</a>
+  [[params.media]]
+    category = 'games'
+    items = ['dishonored', 'deus ex', 'elder scrolls', 'prey (2015)', 'persona 5']
 
-
-</div>
+  [[params.media]]
+    category = 'music'
+    linkLabel = 'last.fm'
+    linkURL = 'https://www.last.fm/user/zredlynx'
+    items = []
++++

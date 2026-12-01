@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="note">
+  <header class="note-header">
+    <h1>{{ .Title }}</h1>
+    {{- if not .Date.IsZero }}
+    <time class="entry-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{- end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{- with .CurrentSection }}
+  <p class="note-back">{{ partial "link.html" (dict "href" .RelPermalink "text" (printf "← back to %s" .Title)) }}</p>
+  {{- end }}
+</article>
+{{ end }}

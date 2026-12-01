@@ -1,0 +1,7 @@
+{{- $href := .href -}}
+{{- $text := .text -}}
+{{- $class := .class | default "" -}}
+{{- $ariaCurrent := .ariaCurrent | default "" -}}
+<a href="{{ $href }}" class="link-auto{{ with $class }} {{ . }}{{ end }}"{{ with $ariaCurrent }} aria-current="{{ . }}"{{ end }}>{{ $text }}</a>
+<a href="{{ $href }}#dark" class="link-dark{{ with $class }} {{ . }}{{ end }}"{{ with $ariaCurrent }} aria-current="{{ . }}"{{ end }}>{{ $text }}</a>
+<a href="{{ $href }}#light" class="link-light{{ with $class }} {{ . }}{{ end }}"{{ with $ariaCurrent }} aria-current="{{ . }}"{{ end }}>{{ $text }}</a>

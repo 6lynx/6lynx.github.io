@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body>
+  <span id="dark" class="theme-anchor" aria-hidden="true"></span>
+  <span id="light" class="theme-anchor" aria-hidden="true"></span>
+  <div class="shell">
+    {{- partial "header.html" . -}}
+    <main class="main{{ if eq .Layout "hobbies" }} main--centered{{ end }}">
+      {{- block "main" . }}{{ end -}}
+    </main>
+    {{- partial "footer.html" . -}}
+  </div>
+</body>
+</html>
